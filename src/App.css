@@ -1,0 +1,176 @@
+/*CSS Variables (theme colors)*/
+:root {
+  --bg-color: #121212;
+  --panel-bg: #1e1e1e;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --ascent-blue: #007bff;
+  --ascent-green: #28a745;
+  --ascent-red: #ff4c4c;
+  --border-color: #333;
+}
+
+/*Base styles*/
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.app-container {
+  width: 100%;
+  background-color: var(--panel-bg);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+}
+
+h1 {
+  margin-top: 0;
+  color: var(--ascent-blue);
+}
+
+h2 {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+/*FORM controls*/
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  background-color: #2a2a2a;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: white;
+  font-size: 16px;
+  box-sizing: border-box;
+  /*Keeps padding inside the box*/
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--ascent-blue);
+}
+
+/*button and flex box layout*/
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background-color: var(--accent-blue);
+  color: white;
+}
+
+.btn-success {
+  background-color: var(--accent-green);
+  color: white;
+}
+
+.btn-danger {
+  background-color: var(--accent-red);
+  color: white;
+}
+
+/* --- 5. PREVIEW BOX --- */
+.preview-container {
+  margin-top: 40px;
+  padding: 25px;
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  position: relative;
+  background-color: #171717;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+.content-box {
+  white-space: pre-wrap;
+  background-color: #222;
+  padding: 15px;
+  border-radius: 6px;
+  border-left: 4px solid var(--accent-blue);
+}
+
+/* --- 6. PRINT MEDIA QUERY (From Yesterday) --- */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: white !important;
+    color: black !important;
+    padding: 0;
+  }
+
+  .app-container {
+    box-shadow: none;
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .preview-container {
+    border: none !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  .content-box {
+    border-left: none;
+    background-color: transparent;
+    padding: 0;
+  }
+
+  button {
+    display: none !important;
+  }
+}
